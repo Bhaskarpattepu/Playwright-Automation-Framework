@@ -94,6 +94,23 @@ project so they share the same generated test identity.
 GitHub Actions uses Node.js 22, type-checks before running tests, and uploads
 Playwright reports and failure artifacts.
 
+## Playwright MCP in VS Code
+
+The workspace includes a VS Code MCP server configuration at
+`.vscode/mcp.json`. Open the workspace in VS Code, approve/start the
+`playwright` MCP server from the MCP servers UI, and use it with Copilot Chat
+to explore the ParaBank UI, inspect page structure, and interact with a browser.
+The first start may download `@playwright/mcp` through `npx`; Node.js 20 or
+newer is required.
+
+The MCP server is a browser exploration tool, separate from the Playwright test
+runner. It does not start ParaBank, run `auth.setup.ts`, or use the test
+runner's generated storage state. For local exploration, start the app first
+with `npm run local:up` and wait for it with `npm run local:wait`, then navigate
+the MCP browser to `http://127.0.0.1:8080/parabank`. For remote exploration,
+navigate to the configured `UI_BASE_URL`. Prefer isolated test environments;
+MCP browser actions can change application data.
+
 ## Structure
 
 - `compose.yaml`: local ParaBank service using the official image
