@@ -1,0 +1,7 @@
+services:
+  parabank:
+    image: parasoft/parabank:latest
+    ports:
+      - "${PARABANK_UI_PORT:-8080}:8080"
+      - "${PARABANK_JMS_PORT:-61616}:61616"
+      - "${PARABANK_DB_PORT:-9001}:9001"

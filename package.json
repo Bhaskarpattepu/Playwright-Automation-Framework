@@ -1,0 +1,32 @@
+{
+  "name": "play",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "test:ui": "playwright test tests/ui",
+    "test:api": "playwright test tests/api --project=api",
+    "test:e2e:ui": "playwright test tests/e2e --project=chromium",
+    "test:e2e:api": "playwright test tests/api/e2e --project=api",
+    "test:regression:ui": "playwright test tests/ui tests/e2e --grep \"@regression\"",
+    "test:regression:api": "playwright test tests/api --project=api --grep \"@regression\"",
+    "test:smoke": "playwright test --grep \"@smoke\"",
+    "test:regression": "playwright test --grep \"@regression\"",
+    "test:network": "playwright test tests/network",
+    "local:up": "docker compose up -d",
+    "local:down": "docker compose down",
+    "local:wait": "node scripts/wait-for-parabank.cjs",
+    "report": "playwright show-report"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "@playwright/test": "^1.65.0",
+    "@types/node": "^26.6.6",
+    "dotenv": "^18.0.10"
+  }
+}

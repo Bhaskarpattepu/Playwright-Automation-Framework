@@ -1,0 +1,31 @@
+name: Smoke Tests
+on:
+  workflow_dispatch:
+  pull_request:
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      TEST_ENV: remote
+      UI_BASE_URL: ${{ vars.UI_BASE_URL }}
+      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      ALLOW_PRODUCTION_TESTS: ${{ vars.ALLOW_PRODUCTION_TESTS || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npx playwright install --with-deps
+      - run: npm run test:smoke
+      - uses: actions/upload-artifact@v4
+        if: ${{ !cancelled() }}
+        with:
+          name: smoke-results
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
