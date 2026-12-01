@@ -47,10 +47,12 @@ UI_BASE_URL=https://parabank.example.test/parabank
 API_BASE_URL=https://parabank.example.test/parabank/services/bank
 ```
 
-The GitHub Actions workflows use this remote mode. Configure repository
-variables `UI_BASE_URL` and `API_BASE_URL` to point to an owned test instance
-that permits user registration. CI does not start a local container and does
-not use the public ParaBank demo.
+GitHub Actions defaults to local Compose mode, so no remote URL variables are
+required for CI. Each job removes its local container after the run. To use a
+remote instance instead, set the repository variable `TEST_ENV=remote` and
+provide `UI_BASE_URL` and `API_BASE_URL` for an owned instance that permits
+registration. Optional `FALLBACK_UI_BASE_URL` and `FALLBACK_API_BASE_URL`
+variables can provide a remote fallback when local Docker startup fails.
 
 For production targets, set `TEST_ENV=prod` and explicitly opt in with
 `ALLOW_PRODUCTION_TESTS=true`. Production execution is disabled by default.

@@ -9,9 +9,11 @@ jobs:
     timeout-minutes: 60
     runs-on: ubuntu-latest
     env:
-      TEST_ENV: remote
-      UI_BASE_URL: ${{ vars.UI_BASE_URL }}
-      API_BASE_URL: ${{ vars.API_BASE_URL }}
+      TEST_ENV: ${{ vars.TEST_ENV || 'local' }}
+      UI_BASE_URL: ${{ vars.TEST_ENV != '' && vars.TEST_ENV != 'local' && vars.UI_BASE_URL || '' }}
+      API_BASE_URL: ${{ vars.TEST_ENV != '' && vars.TEST_ENV != 'local' && vars.API_BASE_URL || '' }}
+      FALLBACK_UI_BASE_URL: ${{ vars.FALLBACK_UI_BASE_URL || vars.UI_BASE_URL }}
+      FALLBACK_API_BASE_URL: ${{ vars.FALLBACK_API_BASE_URL || vars.API_BASE_URL }}
       ALLOW_PRODUCTION_TESTS: ${{ vars.ALLOW_PRODUCTION_TESTS || 'false' }}
     steps:
     - uses: actions/checkout@v4
@@ -35,3 +37,6 @@ jobs:
           playwright-report/
           test-results/
         retention-days: 30
+    - name: Stop local ParaBank
+      if: always()
+      run: docker compose down
