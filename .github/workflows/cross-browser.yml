@@ -18,10 +18,17 @@ jobs:
         with:
           node-version: 22
           cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
       - run: npm ci
       - run: npm run typecheck
       - run: npx playwright install --with-deps
       - run: npx playwright test tests/ui tests/network
+      - name: Generate Allure report
+        if: always() && hashFiles('allure-results/**') != ''
+        run: npm run allure:generate
       - uses: actions/upload-artifact@v4
         if: ${{ !cancelled() }}
         with:
@@ -29,6 +36,8 @@ jobs:
           path: |
             playwright-report/
             test-results/
+            allure-results/
+            allure-report/
           retention-days: 30
       - name: Stop local ParaBank
         if: always()

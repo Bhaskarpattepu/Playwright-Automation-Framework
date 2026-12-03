@@ -85,14 +85,19 @@ npm run test:regression:ui
 npm run test:regression:api
 npm run test:network
 npm run report
+npm run allure:generate
+npm run allure:open
 ```
 
 UI tests run in Chromium, Firefox, and WebKit. API tests run once in the `api`
 project. Both browser and API projects depend on the user-registration setup
 project so they share the same generated test identity.
 
-GitHub Actions uses Node.js 22, type-checks before running tests, and uploads
-Playwright reports and failure artifacts.
+Allure results are written to `allure-results/` alongside the existing HTML and
+JUnit reports. Generate and open the interactive Allure report locally with the
+commands above; this requires Java 8 or newer. GitHub Actions provisions Java
+17, generates the Allure HTML report even if tests fail, and uploads both the
+raw results and report as workflow artifacts.
 
 ## Playwright MCP in VS Code
 

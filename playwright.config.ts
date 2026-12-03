@@ -23,6 +23,7 @@ export default defineConfig({
     ['list'],
     ['html', { open: 'never', outputFolder: 'playwright-report' }],
     ['junit', { outputFile: 'test-results/junit.xml' }],
+    ['allure-playwright', { resultsDir: 'allure-results', detail: true }],
   ],
   use: {
     baseURL: `${environment.uiBaseUrl.replace(/\/$/, '')}/`,

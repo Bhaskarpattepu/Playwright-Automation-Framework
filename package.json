@@ -18,7 +18,9 @@
     "local:up": "docker compose up -d",
     "local:down": "docker compose down",
     "local:wait": "node scripts/wait-for-parabank.cjs",
-    "report": "playwright show-report"
+    "report": "playwright show-report",
+    "allure:generate": "allure generate allure-results --clean --output allure-report",
+    "allure:open": "allure open allure-report"
   },
   "keywords": [],
   "author": "",
@@ -27,6 +29,8 @@
   "devDependencies": {
     "@playwright/test": "^1.65.0",
     "@types/node": "^26.6.6",
+    "allure-commandline": "^2.46.2",
+    "allure-playwright": "^3.15.0",
     "dotenv": "^18.0.10",
     "typescript": "5.9.3"
   }
